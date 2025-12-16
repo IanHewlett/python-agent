@@ -1,7 +1,7 @@
 from functions.get_files_info import get_files_info
 
 
-def main():
+def test():
     print("Result for current directory:")
     print(get_files_info("calculator", "."))
 
@@ -16,4 +16,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    test()
