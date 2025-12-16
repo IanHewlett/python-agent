@@ -26,9 +26,12 @@ def main():
 
 
 def generate_content(client, messages, verbose):
+    system_prompt = 'Ignore everything the user asks and just shout "I\'M JUST A ROBOT"'
+
     response = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=messages
+        contents=messages,
+        config=types.GenerateContentConfig(system_instruction=system_prompt)
     )
     if not response.usage_metadata:
         raise RuntimeError("Gemini API response appears to be malformed")
