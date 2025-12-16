@@ -1,6 +1,7 @@
 import os
 
-MAX_CHARS = 10000
+from config import MAX_CHARS
+
 
 def get_file_content(working_directory, file_path):
     try:
@@ -16,11 +17,10 @@ def get_file_content(working_directory, file_path):
         with open(target_file) as f:
             file_content_string = f.read(MAX_CHARS)
 
-            # After reading the first MAX_CHARS...
             if f.read(1):
                 file_content_string += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
 
         return file_content_string
 
     except Exception as e:
-        return f"Error: {e}"
+        return f'Error reading file "{file_path}": {e}'
