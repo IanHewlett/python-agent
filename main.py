@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+from prompts import system_prompt
+
 
 def main():
     parser = argparse.ArgumentParser(description="AI Code Assistant")
@@ -26,8 +28,6 @@ def main():
 
 
 def generate_content(client, messages, verbose):
-    system_prompt = 'Ignore everything the user asks and just shout "I\'M JUST A ROBOT"'
-
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=messages,
